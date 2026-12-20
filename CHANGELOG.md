@@ -14,8 +14,8 @@ All notable releases and neural iterations of the **Houdini VEX Copilot** model 
 - **Dataset**: 1,815 physical handcrafted pairs across 14 procedural domains, verified in native SideFX Houdini 21.0.440.
 
 ### 🧪 Physical Houdini 21 CITL Verification
-- **Multi-Domain Benchmark**: **60 / 60 PASSED (100.0%)** across all 13 domains (Spatial queries, Half-edges, SIMD prims, Detail geometry, Vertex attributes, OpenVDB/SDF, Dynamics/POPs, Vellum/PBD, KineFX transforms, Solaris USD LOPs, Advanced Math/Attractors, Bitwise/Morton, Layman Metaphors).
-- **Layman English Zero-Shot Generalization**: **5 / 5 PASSED (100.0%)**.
+- **Multi-Domain Benchmark (internal, 60 tasks)**: **60 / 60 passed** across 13 domains (Spatial queries, Half-edges, SIMD prims, Detail geometry, Vertex attributes, OpenVDB/SDF, Dynamics/POPs, Vellum/PBD, KineFX transforms, Solaris USD LOPs, Advanced Math/Attractors, Bitwise/Morton, Layman Metaphors).
+- **Layman English Zero-Shot Generalization (internal, 5 prompts)**: **5 / 5 passed**. Note: these are small internal suites; passing means the code compiles and cooks in Houdini 21, not that every output is visually correct.
 - **Key Enhancements**:
   - `do...while` loop safety guard protection against infinite C++ thread locks.
   - Quaternion vs 4x4 matrix rotation separation (`rotate(m, angle, axis)` vs `qrotate(q, v)`).
@@ -46,8 +46,8 @@ All notable releases and neural iterations of the **Houdini VEX Copilot** model 
     - `pointcloud_pcopen_iteration`: 5-argument handle iteration (`pcopen` -> `pciterate` -> `pcclose`) now compiles and cooks cleanly with zero errors.
     - `volumetric_density_gradient`: Replaced non-existent `volumeval` with native `volumegradient(1, "density", @P)` and `volumesample(1, "density", @P)`.
     - `color_spline_ramp_mapping`: 5-argument `fit(dist, 0.0, max_d, 0.0, 1.0)` now adheres to exact SideFX VEX function signatures.
-    - `v30_kinefx_matrix_to_quaternion` & `v30_kinefx_lookat_setcomp`: Matrix construction and orthonormalization with `quaternion(m)` pass 100%.
-    - `v30_usd_camera_clipping_authoring`: Solaris LOP clippingRange authoring via `usd_setattrib` passes 100%.
+    - `v30_kinefx_matrix_to_quaternion` & `v30_kinefx_lookat_setcomp`: Matrix construction and orthonormalization with `quaternion(m)` now pass.
+    - `v30_usd_camera_clipping_authoring`: Solaris LOP clippingRange authoring via `usd_setattrib` now passes.
     - `v30_layman_wobble_jelly` & `v30_layman_tear_cloth`: Layman artist prompts successfully translate to pure physical geometry updates.
     - `v30_vellum_pbd_distance_constraint`: Position-Based Dynamics distance constraint passes with accurate mass-weighted delta projection.
 - **Artifacts Generated**:
@@ -65,7 +65,7 @@ All notable releases and neural iterations of the **Houdini VEX Copilot** model 
 
 ## [Version 23 Master] — 2026-09-21
 - **Training**: 1,810 records on Google Colab.
-- **Physical Test**: 10 / 10 PASSED (100%) on golden benchmark test suite.
+- **Physical Test**: 10 / 10 passed on the internal golden test suite.
 - **Quantization**: `models/Qwen3-8B-Houdini-VEX-v23-Q5_K_M.gguf` (5.45 GB).
 
 ---

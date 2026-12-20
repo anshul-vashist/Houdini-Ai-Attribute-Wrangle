@@ -7,7 +7,7 @@
 ![Model Size](https://img.shields.io/badge/Model_Weights-5.45_GB_Standalone_Merged-blue.svg)
 ![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows_x64-lightgrey.svg)
-![CITL Verified](https://img.shields.io/badge/CITL_Validation-100%25_Compiler_Checked-brightgreen.svg)
+![CITL Verified](https://img.shields.io/badge/CITL-Compiler_Checked-brightgreen.svg)
 
 **A local-first, zero-cloud AI copilot for procedural geometry and VEX programming inside SideFX Houdini.**
 
@@ -22,7 +22,7 @@
 **AI Attribute Wrangle** is a custom Houdini SOP digital asset (`ai_attribwrangle.hda`) powered by a domain-specialized neural model (**Qwen3-Houdini-VEX**). It enables procedural artists and Technical Directors (TDs) to generate, refine, explain, and optimize complex Houdini VEX code using plain English instructions.
 
 Unlike generic cloud LLMs that hallucinate C++ / Python syntax or emit incompatible code, **AI Attribute Wrangle** operates with:
-- **100% Offline Inference**: All reasoning runs on your local GPU/CPU. Zero data leaves your workstation.
+- **Fully Offline Inference**: Inference runs on your local GPU/CPU; prompts and scene data are not sent to any cloud service.
 - **Autonomous Compiler-in-the-Loop (CITL) Self-Healing**: Automatically catches compiler syntax warnings and repairs them on-the-fly.
 - **Dynamic Parameter Synthesis**: Automatically builds interactive UI sliders (`chf`, `chv`, `chramp`, `chi`) on the node.
 - **VEX Time Machine**: Non-destructively navigate forward and backward through your prompt history.
